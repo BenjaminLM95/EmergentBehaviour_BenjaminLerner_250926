@@ -17,7 +17,7 @@ public class BoidManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {        
-
+        // Get the number of boids and based on that generate the list of boids
         currentNumberOfBoids = numberOfBoids; 
         generateBoids();
 
@@ -28,6 +28,7 @@ public class BoidManager : MonoBehaviour
     {
         if (currentNumberOfBoids != numberOfBoids) 
         {
+            // When the number of boids changes, delete all the existing boids and generate the new ones
             clearBoidList();
             generateBoids();
             currentNumberOfBoids = numberOfBoids; 
@@ -38,22 +39,25 @@ public class BoidManager : MonoBehaviour
 
     public void generateBoids() 
     {
+        // Get random position and rotation. The position must be between the screensize and will be reduce by spawnRadius based on the choice
         Vector2 randomPos = new Vector2(UnityEngine.Random.Range(-14 + spawnRadius, 14 - spawnRadius), UnityEngine.Random.Range(-8 + spawnRadius, 8 - spawnRadius));
         float randomRotation = UnityEngine.Random.Range(0f, 360f);
 
 
         for (int i = 0; i < numberOfBoids; i++) 
         {
-            GameObject nBoid = Instantiate(boidPrefab, randomPos, Quaternion.Euler(0f, 0f, randomRotation)); 
-            boidList.Add(nBoid);
-            boids.Add(nBoid.GetComponent<Boid>());
-            randomPos = new Vector2(UnityEngine.Random.Range(-14 + spawnRadius, 14 - spawnRadius), UnityEngine.Random.Range(-8 + spawnRadius, 8 - spawnRadius)); //UnityEngine.Random.insideUnitCircle * spawnRadius;
+            GameObject nBoid = Instantiate(boidPrefab, randomPos, Quaternion.Euler(0f, 0f, randomRotation)); // Instantiate the game object
+            boidList.Add(nBoid);  // Adding into the list
+            boids.Add(nBoid.GetComponent<Boid>());  // Give the game object the boid component
+            randomPos = new Vector2(UnityEngine.Random.Range(-14 + spawnRadius, 14 - spawnRadius), UnityEngine.Random.Range(-8 + spawnRadius, 8 - spawnRadius)); 
             randomRotation = UnityEngine.Random.Range(0f, 360f);
         } 
     }
 
     public void clearBoidList() 
     {
+        // Clear the data of both list of gameobject and boids
+
         for(int i = boidList.Count - 1; i >= 0; i--) 
         {
             Destroy(boidList[i]);
